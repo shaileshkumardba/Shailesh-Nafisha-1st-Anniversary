@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Anniversary Nafisha ❤️</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background: linear-gradient(135deg,#ffd1dc,#ff9eb5);
+    overflow:hidden;
+    margin:0;
+}
+
+h1{
+    margin-top:60px;
+    color:#d6006e;
+}
+
+.question{
+    font-size:28px;
+    margin:40px;
+}
+
+.btn-container{
+    position:relative;
+    height:300px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:8px;
+    transition:0.1s;
+}
+
+.good{
+    background:#4CAF50;
+    color:white;
+}
+
+.bad{
+    background:#333;
+    color:white;
+    position:absolute;
+}
+
+.final{
+    font-size:28px;
+    padding:30px;
+    line-height:1.7;
+    color:#b30059;
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Happy Anniversary Nafisha ❤️</h1>
+
+<div class="question" id="question"></div>
+<div class="btn-container" id="answers"></div>
+
+<script>
+
+const questions = [
+
+{
+question: "Did you enjoy our first year together?",
+answers: [
+{text:"Yes ❤️", correct:true},
+{text:"No 😒", correct:false}
+]
+},
+
+{
+question: "Do you love me?",
+answers: [
+{text:"Yes ❤️", correct:true},
+{text:"No 😒", correct:false}
+]
+},
+
+{
+question: "Who is the most handsome person in the world? ❤️",
+answers: [
+{text:"Shailesh (Your Husband) 😍", correct:true},
+
+{text:"Salman Khan", correct:false},
+
+{text:"Jungkook (BTS)", correct:false},
+
+{text:"V (BTS)", correct:false},
+
+{text:"Cha Eun-woo", correct:false},
+
+{text:"Lee Min-ho", correct:false},
+
+{text:"Someone Else 😏", correct:false}
+]
+},
+
+{
+question: "Who makes you smile the most?",
+answers: [
+{text:"My Husband ❤️", correct:true},
+{text:"K-Pop Stars", correct:false},
+{text:"Movie Actors", correct:false},
+{text:"Nobody", correct:false}
+]
+},
+
+{
+question: "Where do you want to go for honeymoon?",
+answers: [
+{text:"Switzerland 🇨🇭", correct:false},
+{text:"Turkey 🇹🇷", correct:false},
+{text:"Thailand 🇹🇭", correct:false},
+{text:"Cruise 🚢❤️", correct:true}
+]
+}
+
+];
+
+let i = 0;
+
+const q = document.getElementById("question");
+const answersDiv = document.getElementById("answers");
+
+function move(btn){
+    const x = Math.random() * 60 + 10;
+    const y = Math.random() * 200;
+    btn.style.left = x + "%";
+    btn.style.top = y + "px";
+}
+
+function load(){
+
+if(i >= questions.length){
+    document.body.innerHTML = `
+    <div class="final">
+    ❤️ To the World's Best Wife Nafisha ❤️<br><br>
+
+    You are my happiness, my peace, and my everything.<br><br>
+
+    I love you more today than yesterday,<br>
+    and less than tomorrow ❤️<br><br>
+
+    💍 Will you marry me again? 💍<br><br>
+
+    Forever Yours ❤️
+    </div>
+    `;
+    return;
+}
+
+const qObj = questions[i];
+q.innerText = qObj.question;
+answersDiv.innerHTML = "";
+
+qObj.answers.forEach(a=>{
+    const btn = document.createElement("button");
+    btn.innerText = a.text;
+
+    if(a.correct){
+        btn.className = "good";
+        btn.onclick = ()=>{
+            i++;
+            load();
+        };
+    } else {
+        btn.className = "bad";
+        btn.onclick = ()=>move(btn);
+        btn.onmouseover = ()=>move(btn);
+        btn.onmousemove = ()=>move(btn);
+        setTimeout(()=>move(btn),100);
+    }
+
+    answersDiv.appendChild(btn);
+});
+
+}
+
+load();
+
+</script>
+
+</body>
+</html>
